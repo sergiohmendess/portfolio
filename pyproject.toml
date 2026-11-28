@@ -1,3 +1,18 @@
+[project]
+name = "portfolio"
+version = "1.0.0"
+requires-python = ">=3.10"
+dependencies = [
+    "Flask==3.0.3",
+    "Flask-SQLAlchemy==3.1.1",
+    "Flask-WTF==1.2.1",
+    "SQLAlchemy==2.0.36",
+    "python-dotenv==1.0.1",
+    "psycopg2-binary==2.9.10",
+    "gunicorn==22.0.0",
+    "cloudinary==1.41.0",
+]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
