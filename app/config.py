@@ -9,7 +9,8 @@ load_dotenv(BASE.parent / ".env")
 
 
 def _db_url() -> str:
-    url = os.environ.get("DATABASE_URL", f"sqlite:///{BASE.parent / 'portfolio.db'}")
+    default = "sqlite:////tmp/portfolio.db" if os.environ.get("VERCEL") else f"sqlite:///{BASE.parent / 'portfolio.db'}"
+    url = os.environ.get("DATABASE_URL") or os.environ.get("POSTGRES_URL") or default
     # Render/Heroku entregam "postgres://", que o SQLAlchemy 2 não aceita
     return url.replace("postgres://", "postgresql://", 1)
 

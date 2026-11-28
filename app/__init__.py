@@ -9,7 +9,10 @@ from .extensions import csrf, db
 def create_app(config_class: type[Config] = Config) -> Flask:
     app = Flask(__name__)
     app.config.from_object(config_class)
-    app.config["UPLOAD_DIR"].mkdir(parents=True, exist_ok=True)
+    try:
+        app.config["UPLOAD_DIR"].mkdir(parents=True, exist_ok=True)
+    except OSError:  # hospedagens serverless (ex.: Vercel) têm disco somente leitura
+        pass
 
     db.init_app(app)
     csrf.init_app(app)

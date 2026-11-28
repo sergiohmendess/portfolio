@@ -139,7 +139,10 @@ def _save_upload(file):
 
         result = cloudinary.uploader.upload(file, public_id=f"portfolio/{name}", resource_type="image")
         return result["secure_url"]
-    file.save(current_app.config["UPLOAD_DIR"] / f"{name}.{ext}")
+    try:
+        file.save(current_app.config["UPLOAD_DIR"] / f"{name}.{ext}")
+    except OSError as exc:
+        raise ValueError("Envio de arquivos indisponível neste servidor. Use o campo de URL da imagem.") from exc
     return url_for("static", filename=f"uploads/{name}.{ext}")
 
 
