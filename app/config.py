@@ -29,6 +29,8 @@ class Config:
     ALLOWED_IMAGES = {"png", "jpg", "jpeg", "webp", "gif"}
 
     # Proteção do login do painel
+    # Endereço do painel definido por variável de ambiente: não fica exposto no código público
+    ADMIN_PATH = "/" + os.environ.get("ADMIN_PATH", "painel").strip("/")
     LOGIN_MAX_ATTEMPTS = 5
     LOGIN_LOCK_MINUTES = 15
 

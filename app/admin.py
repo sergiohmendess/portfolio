@@ -1,4 +1,4 @@
-"""Painel administrativo (estilo cPanel) em /painel."""
+"""Área administrativa (endereço definido por ADMIN_PATH)."""
 
 import os
 import uuid
@@ -62,7 +62,7 @@ def login():
             audit("LOGIN")
             db.session.commit()
             nxt = request.args.get("next", "")
-            return redirect(nxt if nxt.startswith("/painel") else url_for("admin.dashboard"))
+            return redirect(nxt if nxt.startswith(current_app.config["ADMIN_PATH"] + "/") else url_for("admin.dashboard"))
         else:
             if user:
                 user.failed_attempts += 1

@@ -17,7 +17,7 @@ def create_app(config_class: type[Config] = Config) -> Flask:
     from . import admin, cli, public
 
     app.register_blueprint(public.bp)
-    app.register_blueprint(admin.bp)
+    app.register_blueprint(admin.bp, url_prefix=app.config["ADMIN_PATH"])
     cli.register(app)
 
     with app.app_context():
