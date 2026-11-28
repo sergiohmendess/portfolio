@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 · página não encontrada</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+</head>
+<body>
+<canvas id="matrix" aria-hidden="true"></canvas>
+<main class="hero"><div class="hud-frame">
+  <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+  <p class="kicker">&gt; ERRO 404</p>
+  <h1 class="glitch" data-text="SINAL PERDIDO">SINAL PERDIDO<span class="cursor">_</span></h1>
+  <p class="hero-sub">A página que você procura não existe.</p>
+  <div class="cta"><a class="btn btn-solid" href="{{ url_for('public.index') }}">Voltar ao início</a></div>
+</div></main>
+<script src="{{ url_for('static', filename='js/site.js') }}"></script>
+</body>
+</html>

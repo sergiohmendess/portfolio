@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Acesso restrito · Control Panel</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body class="login-page">
+<canvas id="matrix" aria-hidden="true"></canvas>
+<form class="login" method="post">
+  <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <p class="kicker">&gt; ACESSO RESTRITO</p>
+  <h1>CONTROL<span>PANEL</span></h1>
+  {% with msgs = get_flashed_messages(with_categories=true) %}{% for cat, m in msgs %}<div class="alert {{ cat }}">{{ m }}</div>{% endfor %}{% endwith %}
+  <label>Usuário<input name="username" autocomplete="username" required autofocus></label>
+  <label>Senha<input name="password" type="password" autocomplete="current-password" required></label>
+  <button class="btn solid full">Autenticar →</button>
+  <a class="back" href="{{ url_for('public.index') }}">← voltar ao site</a>
+</form>
+<script src="{{ url_for('static', filename='js/site.js') }}"></script>
+</body>
+</html>

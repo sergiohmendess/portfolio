@@ -1,0 +1,22 @@
+{% extends 'admin/base.html' %}
+{% block title %}Mensagem{% endblock %}
+{% block heading %}✉ {{ msg.subject or 'Mensagem' }}{% endblock %}
+{% block content %}
+<div class="panel">
+  <div class="kv"><span>De</span><b>{{ msg.name }}</b></div>
+  <div class="kv"><span>E-mail</span><b><a href="mailto:{{ msg.email }}?subject=Re: {{ msg.subject|urlencode }}">{{ msg.email }}</a></b></div>
+  <div class="kv"><span>Recebida em</span><b>{{ msg.created_at.strftime('%d/%m/%Y %H:%M') }}</b></div>
+  <pre class="msg-body">{{ msg.body }}</pre>
+  <div class="form-actions left">
+    <a class="btn solid" href="mailto:{{ msg.email }}?subject=Re: {{ msg.subject|urlencode }}">Responder por e-mail</a>
+    {% for acao, label in [('arquivar', 'Desarquivar' if msg.archived else 'Arquivar'), ('nao-lida', 'Marcar como não lida')] %}
+    <form method="post" action="{{ url_for('admin.message_action', msg_id=msg.id, acao=acao) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn ghost">{{ label }}</button>
+    </form>
+    {% endfor %}
+    <form method="post" action="{{ url_for('admin.message_action', msg_id=msg.id, acao='excluir') }}" onsubmit="return confirm('Excluir esta mensagem?')">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn danger">Excluir</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

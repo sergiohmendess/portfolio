@@ -1,0 +1,33 @@
+{% extends 'admin/base.html' %}
+{% block title %}{{ res.title }}{% endblock %}
+{% block heading %}{{ res.icon }} {{ 'Novo ' ~ res.singular if is_new else 'Editar ' ~ res.singular }}{% endblock %}
+{% block content %}
+<form class="panel form" method="post" enctype="multipart/form-data">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {% for f in res.fields %}
+    {% set v = request.form.get(f.name, obj[f.name]) if request.method == 'POST' else obj[f.name] %}
+    {% if f.type == 'bool' %}
+      <label class="check"><input type="checkbox" name="{{ f.name }}" {% if v %}checked{% endif %}> {{ f.label }}</label>
+    {% else %}
+      <label>{{ f.label }}{% if f.required %} <em>*</em>{% endif %}
+        {% if f.type == 'textarea' %}
+          <textarea name="{{ f.name }}" rows="5" {% if f.required %}required{% endif %}>{{ v or '' }}</textarea>
+        {% elif f.type == 'image' %}
+          <div class="img-field">
+            {% if v %}<img src="{{ v }}" alt="">{% endif %}
+            <input name="{{ f.name }}" value="{{ v or '' }}" placeholder="URL da imagem (ou envie um arquivo abaixo)">
+            <input type="file" name="{{ f.name }}_file" accept="image/png,image/jpeg,image/webp,image/gif">
+          </div>
+        {% else %}
+          <input name="{{ f.name }}" value="{{ v if v is not none else '' }}" type="{{ 'number' if f.type == 'int' else ('url' if f.type == 'url' else 'text') }}" {% if f.required %}required{% endif %}>
+        {% endif %}
+        {% if f.help %}<small>{{ f.help }}</small>{% endif %}
+      </label>
+    {% endif %}
+  {% endfor %}
+  <div class="form-actions">
+    <a class="btn ghost" href="{{ url_for('admin.crud_list', slug=res.slug) }}">Cancelar</a>
+    <button class="btn solid">Salvar</button>
+  </div>
+</form>
+{% endblock %}

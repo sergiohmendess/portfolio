@@ -1,0 +1,16 @@
+{% extends 'admin/base.html' %}
+{% block title %}Configurações{% endblock %}
+{% block heading %}⚙ Configurações do site{% endblock %}
+{% block content %}
+<form class="panel form" method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {% for key, (label, kind) in labels.items() %}
+  <label>{{ label }}
+    {% if kind == 'textarea' %}<textarea name="{{ key }}" rows="{{ 6 if key == 'about' else 3 }}">{{ s[key] }}</textarea>
+    {% else %}<input name="{{ key }}" value="{{ s[key] }}" type="{{ 'url' if kind == 'url' else 'text' }}">{% endif %}
+  </label>
+  {% endfor %}
+  <p class="muted">Campos de contato vazios não aparecem no site.</p>
+  <div class="form-actions"><button class="btn solid">Salvar configurações</button></div>
+</form>
+{% endblock %}

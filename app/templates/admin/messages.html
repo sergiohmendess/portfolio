@@ -1,0 +1,18 @@
+{% extends 'admin/base.html' %}
+{% block title %}Mensagens{% endblock %}
+{% block heading %}✉ Mensagens{% endblock %}
+{% block content %}
+<div class="toolbar">
+  <div class="tabs">
+    <a class="{{ '' if arquivadas else 'on' }}" href="{{ url_for('admin.messages') }}">Caixa de entrada</a>
+    <a class="{{ 'on' if arquivadas }}" href="{{ url_for('admin.messages', arquivadas=1) }}">Arquivadas</a>
+  </div>
+</div>
+<div class="panel">
+  {% for m in items %}
+  <a class="row-link {{ 'unread' if not m.read }}" href="{{ url_for('admin.message', msg_id=m.id) }}">
+    <strong>{{ m.name }}</strong><span>{{ m.subject or m.body[:70] }}</span><small>{{ m.created_at.strftime('%d/%m/%Y %H:%M') }}</small>
+  </a>
+  {% else %}<p class="muted">Nenhuma mensagem aqui.</p>{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{% block title %}Painel{% endblock %} · Control Panel</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="side">
+    <a class="logo" href="{{ url_for('admin.dashboard') }}">&gt;_ CONTROL<span>PANEL</span></a>
+    <nav>
+      <p class="grp">// geral</p>
+      <a href="{{ url_for('admin.dashboard') }}" class="{{ 'on' if request.endpoint == 'admin.dashboard' }}">◈ Dashboard</a>
+      <a href="{{ url_for('admin.messages') }}" class="{{ 'on' if request.endpoint and 'message' in request.endpoint }}">✉ Mensagens{% if unread_count %}<b class="badge">{{ unread_count }}</b>{% endif %}</a>
+      <p class="grp">// conteúdo</p>
+      {% for slug, r in resources.items() %}
+      <a href="{{ url_for('admin.crud_list', slug=slug) }}" class="{{ 'on' if request.view_args and request.view_args.get('slug') == slug }}">{{ r.icon }} {{ r.title }}</a>
+      {% endfor %}
+      <p class="grp">// sistema</p>
+      <a href="{{ url_for('admin.settings') }}" class="{{ 'on' if request.endpoint == 'admin.settings' }}">⚙ Configurações</a>
+      <a href="{{ url_for('admin.security') }}" class="{{ 'on' if request.endpoint == 'admin.security' }}">⛨ Segurança</a>
+      <a href="{{ url_for('public.index') }}" target="_blank">↗ Ver site</a>
+    </nav>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <button class="burger" onclick="document.getElementById('side').classList.toggle('open')" aria-label="Menu">☰</button>
+      <h1>{% block heading %}{% endblock %}</h1>
+      <div class="user">
+        <span><i class="dot"></i>{{ g.admin.username }}</span>
+        <form method="post" action="{{ url_for('admin.logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn ghost sm">Sair</button>
+        </form>
+      </div>
+    </header>
+    <section class="content">
+      {% with msgs = get_flashed_messages(with_categories=true) %}{% for cat, m in msgs %}<div class="alert {{ cat }}">{{ m }}</div>{% endfor %}{% endwith %}
+      {% block content %}{% endblock %}
+    </section>
+  </div>
+</div>
+</body>
+</html>

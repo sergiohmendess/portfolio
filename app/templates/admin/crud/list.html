@@ -1,0 +1,37 @@
+{% extends 'admin/base.html' %}
+{% block title %}{{ res.title }}{% endblock %}
+{% block heading %}{{ res.icon }} {{ res.title }}{% endblock %}
+{% block content %}
+<div class="toolbar">
+  <p class="muted">{{ items|length }} {{ res.title|lower }} · itens ocultos não aparecem no site</p>
+  <a class="btn solid" href="{{ url_for('admin.crud_form', slug=res.slug) }}">+ Novo {{ res.singular }}</a>
+</div>
+<div class="panel table-wrap">
+  <table>
+    <thead><tr>{% for c in res.columns %}<th>{{ (res.fields|selectattr('name', 'equalto', c)|first).label }}</th>{% endfor %}<th class="r">Ações</th></tr></thead>
+    <tbody>
+    {% for it in items %}
+      <tr class="{{ '' if it.visible else 'hidden-row' }}">
+        {% for c in res.columns %}
+          {% set v = it[c] %}
+          <td>{% if v is sameas true %}<span class="pill on">sim</span>{% elif v is sameas false %}<span class="pill">não</span>{% else %}{{ v if v is not none else '—' }}{% endif %}</td>
+        {% endfor %}
+        <td class="r actions">
+          <a class="btn ghost sm" href="{{ url_for('admin.crud_form', slug=res.slug, item_id=it.id) }}">Editar</a>
+          <form method="post" action="{{ url_for('admin.crud_toggle', slug=res.slug, item_id=it.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn ghost sm">{{ 'Ocultar' if it.visible else 'Mostrar' }}</button>
+          </form>
+          <form method="post" action="{{ url_for('admin.crud_delete', slug=res.slug, item_id=it.id) }}" onsubmit="return confirm('Excluir definitivamente?')">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn danger sm">Excluir</button>
+          </form>
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="{{ res.columns|length + 1 }}" class="muted">Nada cadastrado ainda.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ s.site_title }}</title>
+  <meta name="description" content="{{ s.hero_subtitle }}">
+  <meta property="og:title" content="{{ s.site_title }}">
+  <meta property="og:description" content="{{ s.hero_subtitle }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+</head>
+<body>
+<canvas id="matrix" aria-hidden="true"></canvas>
+
+<nav class="nav" id="nav">
+  <a class="brand" href="#topo">&gt;_ sergio<span>.mendes</span></a>
+  <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false" id="menuBtn">☰</button>
+  <ul id="menu">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#projetos">Projetos</a></li>
+    <li><a href="#trajetoria">Trajetória</a></li>
+    <li><a href="#contato" class="nav-cta">Contato</a></li>
+  </ul>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="topo">
+    <div class="hud-frame">
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      <p class="kicker">&gt; {{ s.hero_kicker }}</p>
+      <h1 class="glitch" data-text="SÉRGIO MENDES">SÉRGIO MENDES<span class="cursor">_</span></h1>
+      <h2 class="hero-title"><span id="typed" data-text="{{ s.hero_title }}">{{ s.hero_title }}</span></h2>
+      <p class="hero-sub">{{ s.hero_subtitle }}</p>
+      <div class="cta">
+        <a href="#projetos" class="btn btn-solid">Ver projetos</a>
+        <a href="#contato" class="btn btn-ghost">Solicitar orçamento</a>
+      </div>
+    </div>
+    <div class="hero-status">
+      <span><i class="dot"></i>{{ s.availability }}</span>
+      <span>{{ s.location }}</span>
+    </div>
+  </section>
+
+  <!-- NÚMEROS -->
+  <section class="stats reveal">
+    <div><b data-count="{{ featured|length + others|length }}">0</b><span>projetos publicados</span></div>
+    <div><b data-count="463">0</b><span>mil registros processados</span></div>
+    <div><b data-count="{{ certifications|length }}">0</b><span>certificações recentes</span></div>
+    <div><b data-count="{{ services|length }}">0</b><span>frentes de atuação</span></div>
+  </section>
+
+  <!-- SOBRE -->
+  {% if s.about %}
+  <section class="section" id="sobre">
+    <header class="sec-head reveal"><span>01</span><h2>Sobre</h2></header>
+    <div class="terminal reveal">
+      <div class="term-bar"><i></i><i></i><i></i><span>perfil.sh</span></div>
+      <pre><span class="p">$</span> whoami
+<span class="o">{{ s.about }}</span>
+<span class="p">$</span> <span class="cursor">█</span></pre>
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- SERVIÇOS -->
+  <section class="section" id="servicos">
+    <header class="sec-head reveal"><span>02</span><h2>Serviços</h2></header>
+    <div class="grid-4">
+      {% for sv in services %}
+      <article class="card service reveal" style="--d:{{ loop.index0 * 80 }}ms">
+        <div class="icon">{{ sv.icon }}</div>
+        <h3>{{ sv.title }}</h3>
+        <p>{{ sv.description }}</p>
+        {% if sv.bullet_list %}<ul>{% for b in sv.bullet_list %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- PROJETOS -->
+  <section class="section" id="projetos">
+    <header class="sec-head reveal"><span>03</span><h2>Projetos</h2></header>
+    <div class="grid-2">
+      {% for p in featured %}
+      <article class="card project reveal" style="--d:{{ loop.index0 * 80 }}ms">
+        {% if p.image %}<img src="{{ p.image }}" alt="{{ p.title }}" loading="lazy">{% endif %}
+        <div class="proj-top"><span class="tag">[{{ '%02d' % loop.index }}] {{ p.category }}</span>{% if p.highlight %}<span class="metric">{{ p.highlight }}</span>{% endif %}</div>
+        <h3>&gt; {{ p.title }}</h3>
+        <p>{{ p.summary }}</p>
+        <div class="stack">{% for t in p.stack_list %}<span>{{ t }}</span>{% endfor %}</div>
+        <div class="links">
+          {% if p.repo_url %}<a href="{{ p.repo_url }}" target="_blank" rel="noopener">Código ↗</a>{% endif %}
+          {% if p.demo_url %}<a href="{{ p.demo_url }}" target="_blank" rel="noopener">Demo ao vivo ↗</a>{% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% if others %}
+    <div class="others reveal">
+      {% for p in others %}
+      <a class="other" href="{{ p.repo_url or p.demo_url or '#' }}" target="_blank" rel="noopener">
+        <span class="tag">{{ p.category }}</span><strong>{{ p.title }}</strong><em>{{ p.summary }}</em><span class="arrow">↗</span>
+      </a>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </section>
+
+  <!-- TRAJETÓRIA -->
+  <section class="section" id="trajetoria">
+    <header class="sec-head reveal"><span>04</span><h2>Trajetória</h2></header>
+    <div class="two-col">
+      <ol class="timeline">
+        {% for e in experiences %}
+        <li class="reveal"><span class="period">{{ e.period }}</span><h3>{{ e.role }}</h3><p class="company">{{ e.company }}</p><p>{{ e.description }}</p></li>
+        {% endfor %}
+      </ol>
+      <div class="certs reveal">
+        <h3 class="mini">// certificações</h3>
+        {% for c in certifications %}
+        <div class="cert">
+          {% if c.url %}<a href="{{ c.url }}" target="_blank" rel="noopener">{{ c.name }}</a>{% else %}<span>{{ c.name }}</span>{% endif %}
+          <small>{{ c.issuer }}{% if c.year %} · {{ c.year }}{% endif %}</small>
+        </div>
+        {% endfor %}
+        {% if s.certificates_url %}<a class="btn btn-ghost small" href="{{ s.certificates_url }}" target="_blank" rel="noopener">Ver todos os certificados ↗</a>{% endif %}
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="section" id="contato">
+    <header class="sec-head reveal"><span>05</span><h2>Contato</h2></header>
+    <div class="two-col">
+      <div class="reveal">
+        <p class="lead">Tem um projeto, um problema com dados ou quer modernizar seu negócio? Me conte em poucas linhas e respondo em até 48 horas.</p>
+        <div class="channels">
+          {% if s.linkedin_url %}<a href="{{ s.linkedin_url }}" target="_blank" rel="noopener">LinkedIn ↗</a>{% endif %}
+          {% if s.github_url %}<a href="{{ s.github_url }}" target="_blank" rel="noopener">GitHub ↗</a>{% endif %}
+          {% if s.whatsapp %}<a href="https://wa.me/{{ s.whatsapp }}" target="_blank" rel="noopener">WhatsApp ↗</a>{% endif %}
+          {% if s.contact_email %}<a href="mailto:{{ s.contact_email }}">{{ s.contact_email }}</a>{% endif %}
+        </div>
+      </div>
+      <form class="card form reveal" method="post" action="{{ url_for('public.contact') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        {% with msgs = get_flashed_messages(with_categories=true) %}{% for cat, m in msgs %}<div class="alert {{ cat }}">{{ m }}</div>{% endfor %}{% endwith %}
+        <label>Nome<input name="name" required maxlength="120" autocomplete="name"></label>
+        <label>E-mail<input name="email" type="email" required maxlength="160" autocomplete="email"></label>
+        <label>Assunto<input name="subject" maxlength="160" placeholder="Ex.: Dashboard para minha loja"></label>
+        <label>Mensagem<textarea name="body" required minlength="10" rows="5"></textarea></label>
+        <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <button class="btn btn-solid" type="submit">Enviar mensagem →</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>&gt;_ © {{ year }} Sérgio Mendes · Data Science &amp; IA</span>
+  <span>// EOF · aprendizado contínuo</span>
+</footer>
+
+<script src="{{ url_for('static', filename='js/site.js') }}"></script>
+</body>
+</html>

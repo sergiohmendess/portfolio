@@ -1,0 +1,60 @@
+{% extends 'admin/base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+{% block content %}
+<div class="kpis">
+  <div class="kpi"><span>Visitas hoje</span><b>{{ stats.views_today }}</b></div>
+  <div class="kpi"><span>Visitas · 7 dias</span><b>{{ stats.views_7d }}</b></div>
+  <div class="kpi"><span>Visitas · total</span><b>{{ stats.views_total }}</b></div>
+  <div class="kpi"><span>Acessos mobile</span><b>{{ stats.mobile_pct }}%</b></div>
+  <div class="kpi accent"><span>Mensagens não lidas</span><b>{{ unread_count }}</b></div>
+</div>
+
+<div class="cols">
+  <div>
+    <div class="panel">
+      <h2>// Conteúdo do site</h2>
+      <div class="tiles">
+        {% for slug, r in resources.items() %}
+        <a class="tile" href="{{ url_for('admin.crud_list', slug=slug) }}"><i>{{ r.icon }}</i><span>{{ r.title }}</span><small>{{ counts[slug] }} itens</small></a>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="panel">
+      <h2>// Comunicação &amp; sistema</h2>
+      <div class="tiles">
+        <a class="tile" href="{{ url_for('admin.messages') }}"><i>✉</i><span>Mensagens</span><small>{{ stats.messages }} na caixa</small></a>
+        <a class="tile" href="{{ url_for('admin.settings') }}"><i>⚙</i><span>Configurações</span><small>textos e links</small></a>
+        <a class="tile" href="{{ url_for('admin.security') }}"><i>⛨</i><span>Segurança</span><small>senha e auditoria</small></a>
+        <a class="tile" href="{{ url_for('public.index') }}" target="_blank"><i>↗</i><span>Ver site</span><small>abrir em nova aba</small></a>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>// Visitas · últimos 14 dias</h2>
+      <div class="bars">
+        {% for label, n in series %}
+        <div class="bar" title="{{ label }}: {{ n }} visitas"><b style="height: {{ (n / max_views * 100)|round }}%"></b><span>{{ label[:2] }}</span></div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="panel">
+      <h2>// Mensagens recentes</h2>
+      {% for m in recent_msgs %}
+      <a class="row-link {{ 'unread' if not m.read }}" href="{{ url_for('admin.message', msg_id=m.id) }}"><strong>{{ m.name }}</strong><span>{{ m.subject or m.body[:40] }}</span><small>{{ m.created_at.strftime('%d/%m %H:%M') }}</small></a>
+      {% else %}<p class="muted">Nenhuma mensagem ainda.</p>{% endfor %}
+    </div>
+    <div class="panel">
+      <h2>// Origem das visitas</h2>
+      {% for ref, n in referrers %}<div class="kv"><span>{{ ref|replace('https://', '')|truncate(34) }}</span><b>{{ n }}</b></div>
+      {% else %}<p class="muted">Acessos diretos ou ainda sem dados.</p>{% endfor %}
+    </div>
+    <div class="panel">
+      <h2>// Atividade</h2>
+      {% for a in recent_log %}<div class="kv"><span>{{ a.action }} {{ a.details|truncate(30) }}</span><small>{{ a.created_at.strftime('%d/%m %H:%M') }}</small></div>{% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}
