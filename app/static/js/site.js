@@ -8,7 +8,10 @@
     const chars = '01アイウエオカキクケコサシスセソ<>{}[]=+*#$%ΣΔλ';
     const size = 16;
     let cols, drops;
+    let lastW = 0;
     const resize = () => {
+      if (window.innerWidth === lastW) { canvas.height = window.innerHeight; return; } // barra do celular
+      lastW = window.innerWidth;
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
       cols = Math.floor(canvas.width / size);

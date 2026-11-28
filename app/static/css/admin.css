@@ -134,3 +134,7 @@ td:first-child { white-space: normal; color: #fff; min-width: 220px; }
   .top { padding: 12px 16px; }
   .row-link { grid-template-columns: 1fr auto; } .row-link span { display: none; }
 }
+
+@media (max-width: 800px) {
+  .form input:not([type=checkbox]):not([type=file]), .form textarea, .login input { font-size: 16px; }
+}

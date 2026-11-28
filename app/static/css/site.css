@@ -158,3 +158,36 @@ h1.glitch::after { color: #00802b; animation: glitch 6s infinite steps(1) revers
   .grid-4, .grid-2 { grid-template-columns: 1fr; }
   .stats { grid-template-columns: repeat(2, 1fr); } .stats div:nth-child(2) { border-right: 0; } .stats div:nth-child(-n+2) { border-bottom: 1px solid var(--g-dim); }
 }
+
+/* ---------- Ajustes finos para celular ---------- */
+@media (max-width: 720px) {
+  .hero { padding: 88px 16px 32px; min-height: auto; }
+  .hud-frame { padding: 28px 18px; }
+  .kicker { font-size: 11px; letter-spacing: 2px; }
+  .hero-sub { font-size: .98rem; }
+  .cta { flex-direction: column; align-items: stretch; }
+  .cta .btn { text-align: center; }
+  .hero-status { gap: 10px; flex-direction: column; align-items: center; margin-top: 18px; }
+
+  .section { padding-top: 64px; }
+  .sec-head { margin-bottom: 22px; }
+  .card { padding: 20px 18px; }
+  .terminal pre { font-size: 13px; padding: 16px; }
+  .stats b { font-size: 2rem; }
+
+  /* Lista de outros projetos: empilhada em vez de colunas espremidas */
+  .other { display: block; position: relative; padding: 16px 40px 16px 16px; }
+  .other .tag, .other strong, .other em { display: block; }
+  .other strong { margin: 4px 0; }
+  .other .arrow { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); }
+
+  .timeline { padding-left: 18px; }
+  .timeline li::before { left: -25px; }
+  .links { flex-wrap: wrap; gap: 12px 18px; }
+
+  /* 16px evita o zoom automático do iPhone ao tocar no campo */
+  .form input, .form textarea { font-size: 16px; }
+  .form .btn { width: 100%; }
+
+  .footer { flex-direction: column; align-items: center; text-align: center; margin-top: 64px; }
+}
