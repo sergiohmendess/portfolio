@@ -33,7 +33,7 @@ def index():
     _track()
     projects = _visible(Project)
     return render_template(
-        "public/index.html",
+        "site/index.html",
         s=get_settings(),
         services=_visible(Service),
         featured=[p for p in projects if p.featured],

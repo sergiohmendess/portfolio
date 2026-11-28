@@ -31,7 +31,7 @@ def create_app(config_class: type[Config] = Config) -> Flask:
 
     @app.errorhandler(404)
     def not_found(_):
-        return render_template("public/404.html"), 404
+        return render_template("site/404.html"), 404
 
     @app.after_request
     def security_headers(resp):
