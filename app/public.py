@@ -44,6 +44,13 @@ def index():
     )
 
 
+@bp.route("/saude")
+def health():
+    """Usado por monitores (ex.: UptimeRobot) para manter o site acordado. Não conta como visita."""
+    db.session.execute(db.text("SELECT 1"))
+    return {"status": "ok"}
+
+
 @bp.route("/contato", methods=["POST"])
 def contact():
     f = request.form

@@ -1,5 +1,6 @@
 """Painel administrativo (estilo cPanel) em /painel."""
 
+import os
 import uuid
 from datetime import timedelta
 from functools import wraps
@@ -131,9 +132,15 @@ def _save_upload(file):
     ext = file.filename.rsplit(".", 1)[-1].lower() if "." in file.filename else ""
     if ext not in current_app.config["ALLOWED_IMAGES"]:
         raise ValueError("Formato de imagem não permitido (use png, jpg, webp ou gif).")
-    name = f"{uuid.uuid4().hex}.{ext}"  # nome aleatório: evita sobrescrita e path traversal
-    file.save(current_app.config["UPLOAD_DIR"] / name)
-    return url_for("static", filename=f"uploads/{name}")
+    name = uuid.uuid4().hex  # nome aleatório: evita sobrescrita e path traversal
+    if os.environ.get("CLOUDINARY_URL"):
+        # Em hospedagens com disco temporário (ex.: Render grátis), a imagem vai para a nuvem
+        import cloudinary.uploader
+
+        result = cloudinary.uploader.upload(file, public_id=f"portfolio/{name}", resource_type="image")
+        return result["secure_url"]
+    file.save(current_app.config["UPLOAD_DIR"] / f"{name}.{ext}")
+    return url_for("static", filename=f"uploads/{name}.{ext}")
 
 
 def _fill(obj, res) -> list[str]:

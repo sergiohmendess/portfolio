@@ -201,3 +201,24 @@ def test_logout_exige_post(client):
     assert client.get("/painel/").status_code == 200
     client.post("/painel/sair")
     assert client.get("/painel/").status_code == 302
+
+
+def test_saude_nao_conta_visita(client):
+    assert client.get("/saude").get_json() == {"status": "ok"}
+    assert PageView.query.count() == 0
+
+
+def test_upload_vai_para_cloudinary_quando_configurado(client, monkeypatch):
+    import sys
+    import types
+
+    enviados = []
+    fake = types.SimpleNamespace(upload=lambda f, **kw: enviados.append(kw) or {"secure_url": "https://res.cloudinary.com/x/img.png"})
+    monkeypatch.setitem(sys.modules, "cloudinary", types.SimpleNamespace(uploader=fake))
+    monkeypatch.setitem(sys.modules, "cloudinary.uploader", fake)
+    monkeypatch.setenv("CLOUDINARY_URL", "cloudinary://k:s@nuvem")
+    login(client)
+    data = {"title": "Na nuvem", "summary": "teste", "image_file": (io.BytesIO(b"\x89PNG"), "a.png")}
+    client.post("/painel/projetos/novo", data=data, content_type="multipart/form-data")
+    assert Project.query.filter_by(title="Na nuvem").one().image == "https://res.cloudinary.com/x/img.png"
+    assert enviados[0]["public_id"].startswith("portfolio/")

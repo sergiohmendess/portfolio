@@ -1,7 +1,5 @@
-databases:
-  - name: portfolio-db
-    plan: free
-
+# Render (plano grátis, sem cartão) + banco no Neon + imagens no Cloudinary.
+# Crie pelo painel do Render como "Web Service" (não Blueprint) e preencha as variáveis abaixo.
 services:
   - type: web
     name: sergio-mendes-portfolio
@@ -9,17 +7,18 @@ services:
     plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn wsgi:app
+    healthCheckPath: /saude
     envVars:
       - key: PYTHON_VERSION
         value: 3.11.9
       - key: SECRET_KEY
         generateValue: true
-      - key: DATABASE_URL
-        fromDatabase:
-          name: portfolio-db
-          property: connectionString
       - key: SESSION_COOKIE_SECURE
         value: "true"
+      - key: DATABASE_URL      # connection string do Neon
+        sync: false
+      - key: CLOUDINARY_URL    # API environment variable do Cloudinary
+        sync: false
       - key: ADMIN_USERNAME
         sync: false
       - key: ADMIN_PASSWORD
